@@ -6,6 +6,7 @@ on:
     paths:
       - 'titanic_raw/**'
       - 'preprocessing/**'
+      - '.github/workflows/preprocessing.yml'
   workflow_dispatch:
 
 jobs:
@@ -23,16 +24,17 @@ jobs:
 
       - name: Install dependencies
         run: |
+          python -m pip install --upgrade pip
           pip install pandas numpy scikit-learn
 
       - name: Run preprocessing pipeline
+        working-directory: preprocessing
         run: |
-          cd preprocessing
           python automate_Ahmad_Reinaldi.py
 
       - name: Upload preprocessed data
         uses: actions/upload-artifact@v4
         with:
           name: titanic-preprocessed
-          path: titanic_preprocessing/
+          path: preprocessing/titanic_preprocessing/
           retention-days: 30
